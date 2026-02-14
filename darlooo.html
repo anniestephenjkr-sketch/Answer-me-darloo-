@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer Me Darlooo ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background:url("Generated Image January 29, 2026 - 3_02PM.png") no-repeat center center/cover;overflow:hidden;}
+.container{width:90%;max-width:420px;background:rgba(0,0,0,0.65);backdrop-filter:blur(10px);padding:30px;border-radius:20px;text-align:center;color:white;position:relative;}
+.progress{height:6px;background:#333;border-radius:10px;margin-bottom:20px;overflow:hidden;}
+.bar{height:100%;width:0%;background:#ff2e63;transition:0.4s;}
+.page{display:none;animation:fade 0.6s ease;}
+.page.active{display:block;}
+button{padding:10px 20px;margin:10px;border:none;border-radius:25px;font-size:16px;cursor:pointer;}
+.yes{background:#ff2e63;color:white;box-shadow:0 0 15px #ff2e63;}
+.no{background:#ccc;}
+@keyframes fade{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+.heart{position:absolute;font-size:20px;animation:float 2s linear forwards;}
+@keyframes float{0%{opacity:1; transform:translateY(0);} 100%{opacity:0; transform:translateY(-200px);}}
+</style>
+</head>
+
+<body>
+<form>
+<div class="container">
+
+<div class="progress">
+<div class="bar" id="progressBar"></div>
+</div>
+
+<!-- Pages -->
+<div class="page active">
+<h2>Answer me darlooo 😌❤️</h2>
+<button type="button" onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<p>Do you like me a little? 😉</p>
+<button type="button" class="yes" onclick="save('q1','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q1','No')">No</button>
+</div>
+
+<div class="page">
+<p>If I say “I like you”, would you say it back?</p>
+<button type="button" class="yes" onclick="save('q2','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q2','No')">No</button>
+</div>
+
+<div class="page">
+<p>Would you meet me for a cute coffee date? ☕❤️</p>
+<button type="button" class="yes" onclick="save('q3','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q3','No')">No</button>
+</div>
+
+<div class="page">
+<p>If I call you at 1AM, would you pick up? 📞🥺</p>
+<button type="button" class="yes" onclick="save('q4','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q4','No')">No</button>
+</div>
+
+<div class="page">
+<p>If I hold your hand, would you feel safe? 🫶</p>
+<button type="button" class="yes" onclick="save('q5','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q5','No')">No</button>
+</div>
+
+<div class="page">
+<p>If I plan a surprise, would you trust me? 🎁</p>
+<button type="button" class="yes" onclick="save('q6','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q6','No')">No</button>
+</div>
+
+<div class="page">
+<p>Can I reserve a small place in your heart? 💖</p>
+<button type="button" class="yes" onclick="save('q7','Yes')">Yes</button>
+<button type="button" class="no" onclick="save('q7','No')">No</button>
+</div>
+
+<!-- Proposal Page -->
+<div class="page" id="proposalPage">
+<p><b>Will you be my Valentine? 💘</b></p>
+<p>
+💖 <b>Pros:</b><br><br>
+• I’ll fight the world for you… but first I’ll fight for the last slice of pizza 🍕😌<br>
+• Free lifetime care + hugs 🤗💞<br>
+• I reply fast… unless overthinking about you 🥺📱<br>
+• Personal bodyguard + boyfriend combo 💪🔥<br>
+• Random 2AM “miss you” voice notes 🎧😘<br>
+• Full childish with you 😂💖<br>
+• Daily love torture 😜🍟<br>
+• I’ll share my fries ❤️
+</p>
+<button type="button" class="yes" onclick="submitValentine()">YES ❤️</button>
+<button type="button" class="no" id="runNo">NO 💔</button>
+</div>
+
+<!-- Yay Page -->
+<div class="page" id="yayPage">
+<h2>YAYYYYYY!!! 💕</h2>
+<p>You just made the best decision ever 😘❤️</p>
+</div>
+
+</div>
+</form>
+
+<audio id="music" loop autoplay>
+<source src="_Teri_Ore_Instrument_Ringtone_(by Fringster.com).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+
+function next(){
+  pages[current].classList.remove("active");
+  current++;
+  pages[current].classList.add("active");
+  updateProgress();
+}
+
+function updateProgress(){
+  let progress = document.getElementById("progressBar");
+  let total = pages.length - 1;
+  let percent = (current/total)*100;
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+let answers = {};
+
+function save(question, answer){
+  answers[question] = answer;
+  next();
+
+  console.log("Answers so far:", answers); // debugging
+}
+
+// Send data on final YES button
+function submitValentine(){
+  answers.valentine = "Yes";
+  fetch("https://script.google.com/macros/s/AKfycbykh4c0ys3u7JFwIHgmWy6mZs0IFyhzRE2giZmhogTqgG8k-JYjVaMGYSq_hFK5R8sO/exec", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+        name: "SUDHA",
+        q1: answers.q1||"",
+        q2: answers.q2||"",
+        q3: answers.q3||"",
+        q4: answers.q4||"",
+        q5: answers.q5||"",
+        q6: answers.q6||"",
+        q7: answers.q7||"",
+        valentine: answers.valentine||""
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>console.log("Success:", data))
+  .catch(err=>console.error("Error:", err));
+
+  showYay();
+}
+
+function showYay(){
+  pages[current].classList.remove("active");
+  document.getElementById("yayPage").classList.add("active");
+  for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left = Math.random()*300+"px";
+    heart.style.top = "200px";
+    document.querySelector(".container").appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+}
+
+// NO button escape
+let finalNo = document.getElementById("runNo");
+if(finalNo){
+  finalNo.addEventListener("mouseenter", moveFinalNo);
+  finalNo.addEventListener("touchstart", moveFinalNo);
+  function moveFinalNo(){
+    const padding=20;
+    const btnWidth=finalNo.offsetWidth;
+    const btnHeight=finalNo.offsetHeight;
+    const maxX=window.innerWidth-btnWidth-padding;
+    const maxY=window.innerHeight-btnHeight-padding;
+    const randomX=Math.floor(Math.random()*maxX);
+    const randomY=Math.floor(Math.random()*maxY);
+    finalNo.style.position="fixed";
+    finalNo.style.left=randomX+"px";
+    finalNo.style.top=randomY+"px";
+    finalNo.style.zIndex="9999";
+  }
+}
+</script>
+</body>
+</html>
